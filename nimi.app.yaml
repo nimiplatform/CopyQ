@@ -1,0 +1,81 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.copyq
+public_slug: copyq
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: CopyQ
+    summary: Privacy-first local-only programmable clipboard history and snippet vault with multi-tab organization, instant RegExp search, Secret & PII redaction, automatic command rules with live diff preview, .cpq.json/Markdown portability, and strictly on-device Local Assistant.
+  zh:
+    display_name: CopyQ 本地剪贴板与片段库
+    summary: 隐私优先的纯本地可编程剪贴板历史与代码片段库，提供多标签分类、实时正则搜索、密钥与隐私自动脱敏、带前后差异预览的自动变换命令、.cpq.json 与 Markdown 导入导出，以及严格端侧本地助手。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: local_clip_assistant
+    capability_contract: text.generate
+    label: On-Device Clipboard Assistant
+    description: Strictly local-only snippet assistant that refines, summarizes, or formats auto-redacted clips into reusable templates without ever uploading data to the cloud.
+    required: false
+    local_only: true
+    allowed_routes:
+      - local
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4523
+  web:
+    command: pnpm run dev:web
+    local_port: 4523
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: Lukas Holecek (hluk/CopyQ) and CopyQ contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/CopyQ
+  support_url: https://github.com/nimiplatform/CopyQ/issues

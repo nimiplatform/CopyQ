@@ -1,70 +1,21 @@
-## Commands
+# AGENTS.md
 
-Always use the environment variables from `utils/env.sh` for all `build/copyq`
-and `build/copyq-tests` commands:
+<!-- nimicoding:managed:agents:start -->
+# Nimi Coding Managed Block
 
-    source utils/env.sh
+- Canonical product authority lives under `.nimi/spec/**` (`*.authority.yaml` or `*.authority.md` only). Keep derived and local verification output under `.nimi/local/**`; it is never product authority.
+- Invoke the pinned project-local CLI as `pnpm exec nimicoding` from the repository root (never a global `nimicoding` binary in `PATH`). Routine implementation against settled contracts needs no authority call; query on demand when editing `.nimi/spec/**` or resolving an authority, ownership, static-dependency, or explicit-link question.
+- Before editing authority, running authority or code queries, or adding `@nimi-authority` markers, read `.nimi/methodology/authority-authoring.yaml` on demand for full commands, budgets, boundaries, and examples.
+- After editing `.nimi/spec/**`, run `pnpm exec nimicoding authority fmt` on each changed file, then `pnpm exec nimicoding authority check .nimi/spec` on the complete canonical root. Refused, missing, or incomplete results supply no usable context; pause only decisions that depend on them.
+<!-- nimicoding:managed:agents:end -->
 
-Run CMake to configure build:
+<!-- nimi-app:managed:start -->
+## Nimi App development
 
-    cmake -B build -DWITH_TESTS=ON -DPEDANTIC=ON .
-
-Build: `cmake -B build --build`
-
-Install: `cmake -B build --target install`
-
-**Start Xvfb and openbox (or a Wayland compositor) before running any
-`build/copyq` or `build/copyq-tests` command**, otherwise the process will
-crash (exit code 134 or SIGSEGV):
-
-- X11 setup: `source utils/xvfb.sh`
-- Wayland setup: `USE_KWIN=1 source utils/wayland.sh`
-
-Avoid running all tests, always specify a list of test functions to run
-(`group:tag`):
-
-    build/copyq-tests testCore:configPath testCore:badCommand
-
-List test groups and tags: `build/copyq-tests -datatags`
-
-Run tests matching a substring: `COPYQ_TESTS_FILTER=clipboard build/copyq-tests`
-
-Start the server process: `build/copyq`
-
-In case any process exits with exit code 11 (SIGSEGV) use `coredumpctl` utility
-to find the root cause.
-
-List server and client logs (server process does not need to run): `build/copyq logs`
-
-Run a script - requires server to be running:
-
-    build/copyq source script.js
-
-    # the above command is equivalent to
-    build/copyq 'source("script.js")'
-
-Scripting API documentation is in @docs/scripting-api.rst. After changing it,
-run @utils/script_docs_to_cpp.py to update the completion popup in the GUI.
-
-Useful scripts:
-
-- `tab('TAB1'); add('ITEM')` - prepend ITEM text item to the TAB1 tab
-- `tab('TAB1'); size()` - TAB1 item count
-- `read(0,1,2)` - read items at indexes 0, 1 and 2 (default tab)
-- `config` - list configuration options with current value and description
-- `config('check_clipboard', 'false')` - set an option
-- `stats` - list QObjects, plugins, disk and memory usage etc
-
-## Project structure
-
-- @plugins - code for various plugins build as dynamic modules loaded optionally by the app
-- @src - main app code
-- @src/app - wrappers for QCoreApplication object
-- @src/common - common functionality, client/server local socket handling, logging
-- @src/gui - GUI widgets and some helper modules
-- @src/item - tab and item data handling, serialization code
-- @src/platform - platform-specific code
-- @src/scriptable - scripting capabilities
-- @src/tests - tests for the main app
-- @src/ui - Qt widget definition files (XML)
-- @qxt - code to handle global system-wide shortcuts
+- For Nimi feasibility, integration, upgrades, Home introductions, verification or release, use the [App lifecycle guide](.agents/skills/nimi-app-lifecycle/SKILL.md) and the relevant scenario. Follow this App's own guides for business tasks.
+- Keep the user's scope and decisions. Audits and plans deliver evidence and recommendations. Implement only when authorized. Recheck earlier assumptions if inputs change.
+- `nimi.app.yaml` v2 declares intent. `package.json` supplies the version. Preserve the App's Host, product logic, accounts, registry ranges and licenses. Use the public SDK and App Shell for Nimi access.
+- **Keep integration non-intrusive and ownership clear**: Nimi Center (`<nimi-shell>`) owns sign-in, PC connection status, transient reconnect notices and model selection. Mount `<nimi-shell>` as an empty sibling (never wrap the App root) and gate Nimi actions on demand with `requireNimiRuntime()`. Do not add persistent Nimi status bars, connection badges or optional-slot nags to App headers, sidebars or onboarding. Unauthenticated usage, draft lifecycle and local/managed storage strategy belong strictly to the App, not Nimi.
+- Keep the English Home introduction in `NIMI_APP.md` and translations in `NIMI_APP.<lang>.md` for other languages. Keep App-specific instructions outside this managed block and the lifecycle skill directory.
+- Verify the actual user outcome. Report command checks separately and mark relevant unrun paths `NOT-VERIFIED` with their impact.
+<!-- nimi-app:managed:end -->
