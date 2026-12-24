@@ -39,6 +39,6 @@ When connected to Nimi Runtime, CopyQ passively provides the read-only local int
 
 ## Help & Upstream Project
 
-- CopyQ Nimi adaptation & issue tracker: https://github.com/nimiplatform/CopyQ/issues
+- [Nimi fork](https://github.com/nimiplatform/CopyQ) · [Report an issue](https://github.com/nimiplatform/nimi/issues)
 - Upstream CopyQ project (GPL-3.0 License): https://github.com/hluk/CopyQ
 - Upstream CopyQ documentation: https://copyq.readthedocs.io/
